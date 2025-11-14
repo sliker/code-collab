@@ -1,59 +1,93 @@
-# CodeCollab
+# Real-Time Collaborative Code Editor
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.9.
+A real-time collaborative code editing platform built with Angular and Socket.IO.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- Real-time code collaboration with multiple users
+- Syntax highlighting for JavaScript, TypeScript, HTML, and CSS
+- User presence indicators
+- Session management
+- Cursor position tracking
+- AI-powered code completion using Google's Gemini API
 
-```bash
-ng serve
-```
+## Technologies Used
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Angular 20+
+- CodeMirror 6
+- Socket.IO for real-time communication
+- Node.js for the collaboration server
 
-## Code scaffolding
+## Getting Started
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Prerequisites
 
-```bash
-ng generate component component-name
-```
+- Node.js 18+ and npm
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### Installation
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+1. Clone the repository
+2. Install dependencies:
 
 ```bash
-ng test
+npm install
 ```
 
-## Running end-to-end tests
+3. Create a `.env` file in the root directory with your Gemini API key:
 
-For end-to-end (e2e) testing, run:
+```
+GEMINI_API_KEY=your_gemini_api_key_here
+```
+
+You can get a Gemini API key from [Google AI Studio](https://makersuite.google.com/app/apikey).
+
+### Running the Application
+
+To start both the Angular app and the collaboration server together, use:
 
 ```bash
-ng e2e
+./start-dev.sh
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Or run them separately:
 
-## Additional Resources
+1. Start the collaboration server:
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```bash
+npm run server
+```
+
+2. Start the Angular development server:
+
+```bash
+npm run start
+```
+
+## How to Use
+
+1. Open the application in your browser at `http://localhost:4200`
+2. Enter your name to identify yourself to other collaborators
+3. Create or join a session by entering a session ID
+4. Share the session ID with others to collaborate in real-time
+5. Choose a language for syntax highlighting
+6. Start coding together!
+7. Use the "AI Complete" button to get AI-powered code suggestions at your cursor position
+
+## Code Structure
+
+- `src/app/components/code-editor`: The CodeMirror editor component
+- `src/app/services/collaboration.service.ts`: Handles real-time communication
+- `src/app/services/ai-completion.service.ts`: Manages AI code completion requests
+- `server.js`: Socket.IO server that manages collaboration sessions and AI integration
+
+## Future Enhancements
+
+- Authentication and user accounts
+- Persistent code storage
+- Multiple file support
+- More language support
+- Video/audio chat integration
+
+## License
+
+MIT

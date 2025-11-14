@@ -1,0 +1,21 @@
+<div class="code-editor-container">
+  <div class="editor-header">
+    <div class="editor-controls">
+      <span class="language-indicator">{{language}}</span>
+      <button 
+        *ngIf="showCompletionButton" 
+        (click)="requestCompletion()" 
+        [disabled]="isGeneratingCompletion"
+        class="ai-completion-button"
+        title="Generate AI code completion">
+        <span *ngIf="!isGeneratingCompletion">✨ AI Complete</span>
+        <span *ngIf="isGeneratingCompletion">Generating...</span>
+      </button>
+    </div>
+    <div class="active-users">
+      <span *ngFor="let user of activeUsers" class="user-badge">{{user}}</span>
+      <span *ngIf="!activeUsers.length" class="user-badge">Just you</span>
+    </div>
+  </div>
+  <div #editor class="editor-content"></div>
+</div>
